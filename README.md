@@ -134,7 +134,7 @@ curl -X POST https://go.example.com/api/v1/links \
 The same call with the clients in this repository:
 
 ```php
-require 'examples/ShortLink.php';
+require 'php-client/ShortLink.php';
 $link = ShortLink::fromEnv()->createLink('https://example.com/spring-sale', ['slug' => 'spring-sale']);
 echo $link['short_url'];
 ```
@@ -159,7 +159,7 @@ All of these are MIT-licensed, have no dependencies and are covered by tests.
 
 | File | What it does |
 |---|---|
-| [`examples/ShortLink.php`](examples/ShortLink.php) | API client for PHP 8.1+ in one file. No Composer. |
+| [`php-client/ShortLink.php`](php-client/ShortLink.php) | API client for PHP 8.1+ in one file. No Composer. |
 | [`examples/shortlink.py`](examples/shortlink.py) | API client and command-line tool for Python 3.9+. Creates thousands of links from a CSV file with `bulk`. |
 | [`examples/shortlink.mjs`](examples/shortlink.mjs) | API client and command-line tool for Node.js 18+. |
 | [`examples/quickstart.sh`](examples/quickstart.sh) | The API with plain cURL. |
