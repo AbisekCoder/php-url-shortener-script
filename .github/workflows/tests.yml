@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# The job only reads the code. It needs no secrets and no write access.
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  examples:
+    name: Examples and tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Plain git, so the workflow runs no third-party action code.
+      - name: Check out the code
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          git init --quiet .
+          git remote add origin "$REPO_URL"
+          git fetch --quiet --depth 1 origin "$COMMIT"
+          git checkout --quiet FETCH_HEAD
+
+      - name: Show versions
+        run: |
+          python3 --version
+          php --version | head -n 1
+          node --version
+          curl --version | head -n 1
+
+      - name: Check syntax
+        run: |
+          for file in examples/*.php; do php -l "$file"; done
+          node --check examples/shortlink.mjs
+          bash -n examples/quickstart.sh
+          python3 -m py_compile examples/shortlink.py tools/campaign_url.py tools/convert_links_csv.py
+
+      - name: Test the tools
+        run: python3 -m unittest discover -s tools -v
+
+      - name: Test the API clients against a local fake API
+        run: python3 -m unittest discover -s examples -v
