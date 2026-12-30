@@ -69,9 +69,20 @@ The current release is 1.4.3. See the [changelog](https://shortlink.abisektamang
 
 ## Screenshots
 
-| Link statistics | Bio page | Admin overview |
-|---|---|---|
-| <img src="https://shortlink.abisektamang.com/img/statistics.webp" alt="Statistics of one short link: clicks over 30 days, unique visitors and QR scans" width="280"> | <img src="https://shortlink.abisektamang.com/img/bio.webp" alt="A link-in-bio page for a cafe with buttons for the menu, a table and coffee beans" width="280"> | <img src="https://shortlink.abisektamang.com/img/admin.webp" alt="Admin overview with reports, support tickets, payments, users, clicks and links" width="280"> |
+<p align="center">
+  <img src="https://shortlink.abisektamang.com/img/statistics.webp" alt="Statistics of one short link: clicks over 30 days, unique visitors and QR scans" width="820"><br>
+  <em>Statistics for every link: clicks, unique visitors, QR scans, countries and devices.</em>
+</p>
+
+<p align="center">
+  <img src="https://shortlink.abisektamang.com/img/admin.webp" alt="Admin overview with reports, support tickets, payments, users, clicks and links" width="820"><br>
+  <em>Admin overview: reports, support tickets, payments, users and links in one place.</em>
+</p>
+
+<p align="center">
+  <img src="https://shortlink.abisektamang.com/img/bio.webp" alt="A link-in-bio page for a cafe with buttons for the menu, a table and coffee beans" width="320"><br>
+  <em>A link-in-bio page, one of eight looks.</em>
+</p>
 
 Click through every screen yourself in the [live demo](https://shortlink.abisektamang.com/demo/).
 
