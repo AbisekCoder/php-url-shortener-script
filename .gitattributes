@@ -1,4 +1,7 @@
 # Short Link is a PHP application, so PHP is shown as the language of this repository.
+# GitHub skips the examples folder when it works out the language, so the PHP client is counted here by hand.
+examples/*.php linguist-documentation=false linguist-detectable=true
+
 # The Python, Node.js and shell files are small API examples and helper tools.
 *.py linguist-detectable=false
 *.mjs linguist-detectable=false
