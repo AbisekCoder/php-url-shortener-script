@@ -1,0 +1,30 @@
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+config.php
+
+# Never commit the paid Short Link package or database dumps
+short-link/
+short-link-files/
+*.zip
+*.sql
+*.sql.gz
+
+# Files made by the tools
+shortlink-import/
+converted/
+skipped-rows.csv
+shortlink-*.png
+shortlink-*.svg
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
