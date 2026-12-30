@@ -68,7 +68,7 @@ Yes, with the Unlimited license. Plans, Stripe, bank transfer, coupons, tax and 
 
 ### Is there an API?
 
-Yes, a REST API with keys, rate limits and an OpenAPI 3.1 description. See the [API reference](api.md) and the [clients](../examples/).
+Yes, a REST API with keys, rate limits and an OpenAPI 3.1 description. See the [API reference](api.md), the [PHP client](../php-client/) and the [other clients](../examples/).
 
 ### Can a link go to different pages for different visitors?
 

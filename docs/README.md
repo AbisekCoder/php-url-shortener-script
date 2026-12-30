@@ -23,7 +23,8 @@ Guides for installing and using Short Link, a self-hosted PHP URL shortener scri
 
 ## Code
 
-- [API clients for PHP, Python, Node.js and cURL](../examples/)
+- [PHP client](../php-client/)
+- [Clients for Python, Node.js and cURL](../examples/)
 - [CSV converter and UTM builder](../tools/)
 
 ---

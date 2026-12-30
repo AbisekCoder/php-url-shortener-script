@@ -1,6 +1,6 @@
 # Short Link REST API reference
 
-Create short links, read click statistics and download QR codes from your own programs. This page describes version 1 of the API in Short Link 1.4. Ready-made clients for PHP, Python, Node.js and cURL are in the [examples folder](../examples/).
+Create short links, read click statistics and download QR codes from your own programs. This page describes version 1 of the API in Short Link 1.4. Ready-made clients: [PHP](../php-client/), and [Python, Node.js and cURL](../examples/).
 
 Your own site also serves a machine-readable OpenAPI 3.1 description, without a key, at:
 
