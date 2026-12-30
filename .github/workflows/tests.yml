@@ -40,7 +40,7 @@ jobs:
 
       - name: Check syntax
         run: |
-          for file in examples/*.php; do php -l "$file"; done
+          for file in php-client/*.php; do php -l "$file"; done
           node --check examples/shortlink.mjs
           bash -n examples/quickstart.sh
           python3 -m py_compile examples/shortlink.py tools/campaign_url.py tools/convert_links_csv.py
