@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+PHP_DIR = os.path.join(os.path.dirname(HERE), "php-client")
 sys.path.insert(0, HERE)
 import shortlink  # noqa: E402
 
@@ -257,10 +258,10 @@ class PythonClientTests(ClientTestCase):
         self.assertEqual(done.stdout.strip(), self.site + "/abc")
 
 
-@unittest.skipUnless(shutil.which("php"), "php is not installed")
+@unittest.skipUnless(shutil.which("php") and os.path.isdir(PHP_DIR), "php is not installed")
 class PhpClientTests(ClientTestCase):
     def test_create_link(self):
-        done = self.run_tool(["php", "create-link.php", "https://example.com/spring-sale", "spring-sale", "Spring sale"])
+        done = self.run_tool(["php", "create-link.php", "https://example.com/spring-sale", "spring-sale", "Spring sale"], cwd=PHP_DIR)
         self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
         self.assertEqual(done.stdout.strip(), self.site + "/spring-sale")
         sent = self.state["requests"][-1]
@@ -269,7 +270,7 @@ class PhpClientTests(ClientTestCase):
                                         "title": "Spring sale"})
 
     def test_validation_error(self):
-        done = self.run_tool(["php", "create-link.php", "https://example.com/", "taken"])
+        done = self.run_tool(["php", "create-link.php", "https://example.com/", "taken"], cwd=PHP_DIR)
         self.assertEqual(done.returncode, 1)
         self.assertIn("422", done.stderr)
         self.assertIn("slug", done.stderr)
@@ -287,7 +288,7 @@ class PhpClientTests(ClientTestCase):
             "echo ShortLink::apiBase('https://Example.com/go/');"
         )
         self.state["throttle"] = 1
-        done = self.run_tool(["php", "-r", script])
+        done = self.run_tool(["php", "-r", script], cwd=PHP_DIR)
         self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
         self.assertEqual(done.stdout, "7 60 redirect refused refused refused https://example.com/go/api/v1")
         self.assertFalse(self.state["stolen"])

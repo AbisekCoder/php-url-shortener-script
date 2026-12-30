@@ -1,10 +1,10 @@
 # API client examples for Short Link
 
-Small, dependency-free clients for the [Short Link REST API](../docs/api.md). Copy the one file you need into your project.
+Small, dependency-free clients for the [Short Link REST API](../docs/api.md) in Python, Node.js and cURL. Copy the one file you need into your project. The PHP client is in the [`php-client`](../php-client/) folder.
 
 | File | Language | Needs |
 |---|---|---|
-| [`ShortLink.php`](ShortLink.php), [`create-link.php`](create-link.php) | PHP | PHP 8.1+ with the cURL extension |
+| [`ShortLink.php`](../php-client/ShortLink.php) | PHP | PHP 8.1+ with the cURL extension. It lives in the [`php-client`](../php-client/) folder. |
 | [`shortlink.py`](shortlink.py) | Python | Python 3.9+, standard library only |
 | [`shortlink.mjs`](shortlink.mjs) | Node.js | Node.js 18+, built-in `fetch` |
 | [`quickstart.sh`](quickstart.sh) | cURL | bash and curl 7.76+ |
@@ -28,39 +28,12 @@ $env:SHORTLINK_API_KEY = 'sl_your_key'
 
 ## PHP
 
-```php
-<?php
-require 'ShortLink.php';
-
-$client = ShortLink::fromEnv();
-
-$link = $client->createLink('https://example.com/spring-sale', [
-    'slug' => 'spring-sale',
-    'title' => 'Spring sale',
-]);
-echo $link['short_url'], PHP_EOL;
-
-$stats = $client->stats($link['id']);
-echo $stats['clicks'], ' clicks', PHP_EOL;
-
-file_put_contents('spring-sale.png', $client->qr($link['id'], ['format' => 'png', 'size' => 1000]));
-```
-
-From the command line:
-
-```bash
-php create-link.php https://example.com/spring-sale spring-sale "Spring sale"
-```
-
-Errors are thrown as `ShortLinkException` with `status`, `errorCode` and `fields`:
+The PHP client has its own folder: [`php-client`](../php-client/).
 
 ```php
-try {
-    $client->createLink('https://example.com/', ['slug' => 'a']);
-} catch (ShortLinkException $e) {
-    echo $e->status, ' ', $e->errorCode, PHP_EOL;   // 422 validation
-    print_r($e->fields);                             // ['slug' => '...']
-}
+require 'php-client/ShortLink.php';
+$link = ShortLink::fromEnv()->createLink('https://example.com/spring-sale', ['slug' => 'spring-sale']);
+echo $link['short_url'];
 ```
 
 ## Python
