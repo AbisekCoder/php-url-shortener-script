@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Try the live demo
+    url: https://shortlink.abisektamang.com/demo/
+    about: See Short Link running before you ask a question.
+  - name: Help with a purchase, license key or installation
+    url: https://support.abisektamang.com
+    about: Private support tickets. Please do not post license keys or order details in a public issue.
+  - name: Product guide
+    url: https://shortlink.abisektamang.com/docs/
+    about: Installation, settings, API and troubleshooting.
+  - name: Report a security problem
+    url: https://github.com/AbisekCoder/php-url-shortener-script/blob/main/SECURITY.md
+    about: Please report security problems privately, not in an issue.
